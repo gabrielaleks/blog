@@ -1,0 +1,66 @@
++++
+author = "Gabriel Aleksandravicius"
+title = '"A Philosophy of Software Design" by John Ousterhout'
+date = "2026-12-01"
+tags = [
+  "design",
+  "architecture"
+]
+categories = [
+  "book"
+]
++++
+
+💬 This page is in progress as I'm still reading this book
+
+# Introduction
+## The author: John Ousterhout
+...
+
+# Quotes and Notes
+## Chapter 1 - Introduction
+> The incremental approach works for software because software is malleable enough to allow significant changes partway through implementation. In contrast, major design changes are much more challenging for physical systems: for example, it would not be practical to change the number of towers supporting a bridge in the middle of construction.
+
+> Incremental development means that software design is never done. (...) it also means continuous redesign. The initial design for a system or component is almost never the best one.
+
+> This book has two overall goals. The first is to describe the nature of software complexity. (...) The second, and more challenging, goal is to present techniques you can use during the software development process to minimize complexity.
+
+## Chapter 2 - The Nature of Complexity
+> Complexity is anything related to the structure of a sofware system that makes it hard to **understand** and **modify** the system.
+
+> Complexity is determined by the activities that are most common. If a system has a few parts that are very complicated, but those parts almost never need to be touched, then they don't have much impact on the overall complexity of the system.
+
+> One of the goals of good design is to reduce the amount of code that is affected by each design decision, so design changes don't require very many code modifications.
+
+Symptoms of complexity:
+- Change amplification: A seemingly simple change requires code modifications in many places.
+- Cognitive load: How much a developer needs to know in order to complete a task.
+- Unknown unknowns: When it's not obvious which pieces of code must be modified to complete a task or what information a developer must have to carry out the task successfully. (...) One of the most important goals of good design is for a system to be obvious.
+
+> Dependencies are a fundamental part of software and can't be completely eliminated. (...) However, one of the goals of software design is to reduce the number of dependencies and to make the dependencies that remain as simple and obvious as possible.
+
+## Chapter 3 - Working Code isn't Enough
+> **Tactical programming**: your main focus is to get something working. The problem is that it is short-sighted. (...) You tell yourself that it's ok to add a bit of complexity or introducea small kludge or two, if that allows the current task to be completed more quickly. This is how systems become complicated.
+
+> It's not acceptable to introduce unnecessary complexities in order to finish your current task faster. The most important thing is the long-term structure of the system. (..) Your primary goal must be to produce a great design, which also happens to work. This is **strategic programming**.
+
+> Strategic programming requires an investment mindset. (...) Some of the investments will be proactive [when you take extra time to improve design or write documentation]. Other investments will be reactive [there will inevitably be mistakes in your design, so instead of ignoring them, take extra time to fix them].
+
+> The term technical debt is often used to describe the problems caused by tactical programming. By programming tactically you are borrowing time from the future: development will go more quickly now, but more slowly later on. As with financial debt, the amount you pay back will exceed the amount you borrowed.
+
+## Chapter 4 - Modules Should be Deep
+> Modules must work together by calling each other's functions or methods. As a result, modules must know something about each other. (...) The goal of modular design is to minimize the dependencies between modules.
+
+> The best modules are those whose interfaces are much simpler than their implementations.
+
+He defines a module's interface by the type of information it contains:
+- Formal: What's specified explicitly in the code and can (generally) be inforced by the programming language (e.g. a method is defined by its signature and a class is defined by the signature of its methods + names and types of attributes)
+- Informal: Not specified in a way that can be understood or enforced by the programming language. This includes the high level behavior of an interface and constraints on the usage of a class (e.g. one method must be used before another). "If a developer needs to know a particular piece of information in order to use a module, then that information is part of the module's interface".
+
+> An **abstraction** is a simplified view of an entity, which omits unimportant details. Abstractions are useful because they make it easier for us to think about and manipulate complex things. (...) The word "unimportant" is crucial.
+
+> An abstraction can go wrong in two ways. First, it can include details that are not really important [overcomplicating things]. (...) Second, an abstraction can omit details that really are important [obscurity].
+
+> The best modules are those that provide powerful functionality yet have simple interfaces.
+
+> Module depth is a way of thinking about cost versus benefit. The benefit provided by a module is its functionality. The cost of a module is its interface. The smaller and simpler the interface, the less complexity that it introduces.
