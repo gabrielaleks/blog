@@ -61,6 +61,19 @@ He defines a module's interface by the type of information it contains:
 
 > An abstraction can go wrong in two ways. First, it can include details that are not really important [overcomplicating things]. (...) Second, an abstraction can omit details that really are important [obscurity].
 
-> The best modules are those that provide powerful functionality yet have simple interfaces.
+> **Deep modules**: the best modules are those that provide powerful functionality yet have simple interfaces.
 
 > Module depth is a way of thinking about cost versus benefit. The benefit provided by a module is its functionality. The cost of a module is its interface. The smaller and simpler the interface, the less complexity that it introduces.
+
+Example he gives of a deep interface: mechanism for I/O provided by the Unix OS and descendants. There are five basic system calls for IO, and all contain simple signatures: open, read, write, lseek and close. This mechanism is easy to use, yet hides "significant implementation complexity".
+
+> **Shallow modules**: a module whose interface is relatively complex in comparison to the functionality that it provides.
+
+Example he gives of a shallow interface: a class that implements linked lists. Since it doesn't take much code to create, update and delete a linked list, its abstraction doesn't hide a lot of details. In fact, the interface of this class is "nearly as great as the complexity of its implementation".
+
+> Shallow classes like linked lists are sometimes unavoidable and they can still be useful, but they don't provide much leverage against complexity.
+
+> **Classitis** may result in classes that are individually simple, but it increases the complexity of the overall system. Small classes don't contribute much functionality, so there have to be a lot of them, each with its own interface.
+
+> Interfaces should be designed to make the common case as simple as possible. For the few situations where X is not desirable, the library can provide a mechanism to disable it. Any mechanism to disable X should be cleanly separated in the interface [in the book, X is buffering as he's talking about I/O in Java].
+
