@@ -77,3 +77,28 @@ Example he gives of a shallow interface: a class that implements linked lists. S
 
 > Interfaces should be designed to make the common case as simple as possible. For the few situations where X is not desirable, the library can provide a mechanism to disable it. Any mechanism to disable X should be cleanly separated in the interface [in the book, X is buffering as he's talking about I/O in Java].
 
+## Chapter 5 - Information Hiding (and Leakage)
+> **Information hiding**: each module should encapsulate a few pieces of knowledge, which represent design decisions. The knowledge is embedded in the module's implementation but does not appear in its interface, so it is not visible to other modules.
+
+> **Information leakage**: when a design decision is reflected in multiple modules. This creates a dependency between the modules: any changes to that design decision will require changes to all of the involved modules.
+
+Example of information leakage: two classes that have knowledge of a particular file format. If the format changes, both classes will have to be modified.
+
+> Information leakage is one of the most important red flags in software design.
+
+His suggestions on handling information leakage between classes:
+- **Merging** the classes into a single class *if* they are small and tied to the information being leaked.
+- **Extracting** the information of the affected classes and creating a new one that encapsulates the leaked information.
+
+> **Temporal decomposition**: When designing modules, focus on the knowledge that's needed to perform each task, not the order in which tasks occur [but he mentions that order matters and will eventually be reflected somewhere in the code].
+
+> Information hiding can be improved by making a class slightly larger. (...) rather than having separate methods for each of three steps of a computation, have a single method that performs the entire computation. This can result in a simpler interface. (...) The combined class is deeper than the original classes (or methods).
+
+> It's important to avoid exposing internal data structures as much as possible. When implementations are modified, the changes often involve changes in the representation of key data structures (to improve performance, for example).
+
+> Defaults are an example of partial information hiding: in the normal case, the caller need not be aware of the existence of the defaulted item. In the rare cases where a caller needs to override a default, it will have to know about the value, and it can invoke a special method to modify it. (...) Whenever possible, classes should "do the right thing" without being explicitly asked.
+
+> As a software designer, your goal should be to minimize the amount of information needed outside a module; for example, if a module can automatically adjust its configuration, that is better than exposing configuration parameters. But, it's important to recognize which information is needed outside a module and make sure it is exposed.
+
+## Chapter 6 - General-Purpose Modules are Deeper
+This chapter talks about general-purpose x special-purpose modules, and determining the sweet spot between the two. On one hand, general-purpuse modules fit the mindset discussed in the previous chapters. On the other hand, it's not always easy to know what the future needs, so making a module **too** general can be difficult and/or unnecessary. So, the alternative is to build something that fits today's needs and adjust it later. John argues, though, that through his years of teaching a software design course he went from favoring a special-purpose approach at first to building something more general.
