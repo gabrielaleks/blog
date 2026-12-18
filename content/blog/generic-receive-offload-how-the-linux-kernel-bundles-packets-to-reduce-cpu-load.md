@@ -17,13 +17,14 @@ categories = [
 +++
 
 ## Table of Contents
-  - [Context](#context)
-  - [How GRO builds a bundle](#how-gro-builds-a-bundle)
-  - [Splitting the bundle](#splitting-the-bundle)
-  - [TCP vs UDP](#tcp-vs-udp)
-  - [Types of bundles: standard vs fraglist](#types-of-bundles-standard-vs-fraglist)
-  - [Wrap-up](#wrap-up)
-  - [References:](#references)
+- [Table of Contents](#table-of-contents)
+- [Context](#context)
+- [How GRO builds a bundle](#how-gro-builds-a-bundle)
+- [Splitting the bundle](#splitting-the-bundle)
+- [TCP vs UDP](#tcp-vs-udp)
+- [Types of bundles: standard vs fraglist](#types-of-bundles-standard-vs-fraglist)
+- [Wrap-up](#wrap-up)
+- [References](#references)
 
 ## Context
 
@@ -115,7 +116,7 @@ We saw that TCP is always safe to bundle as it is a byte stream. On the other ha
 
 Finally, we talked about the two different forms a bundle can take. While a modification to a fraglist bundle reaches only its first packet, on a standard bundle it will eventually be propagated to the other packets when splitting the bundle. This is important to know: if something on your AP rewrites packet headers, verify which bundle type your AP uses before trusting every packet to get the change.
 
-## References:
+## References
 - LR-Link - GRO: https://lr-link.com/glossary/gro/
 - LWN.net - Generic Receive Offload: https://lwn.net/Articles/358910/
 - Wikipedia - TCP offload engine: https://en.wikipedia.org/wiki/TCP_offload_engine
