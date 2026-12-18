@@ -17,7 +17,6 @@ categories = [
 +++
 
 ## Table of Contents
-- [Table of Contents](#table-of-contents)
 - [Context](#context)
 - [How GRO builds a bundle](#how-gro-builds-a-bundle)
 - [Splitting the bundle](#splitting-the-bundle)
